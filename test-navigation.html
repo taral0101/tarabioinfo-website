@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Navigation Test</title>
+    <style>
+        .service-item { 
+            padding: 20px; 
+            margin: 10px; 
+            border: 1px solid #ccc; 
+            cursor: pointer; 
+            background: #f0f0f0;
+        }
+        .service-detail-view { 
+            padding: 20px; 
+            border: 2px solid #000; 
+            margin: 10px; 
+            background: #e0e0e0;
+        }
+        .back-btn { 
+            padding: 10px; 
+            background: #007bff; 
+            color: white; 
+            border: none; 
+            cursor: pointer; 
+        }
+    </style>
+</head>
+<body>
+    <h1>Navigation Test</h1>
+    
+    <div id="services-overview">
+        <h2>Services Overview</h2>
+        <div class="service-item clickable" data-service="genomic-analysis">
+            <h3>Genomic Data Analysis</h3>
+            <p>Click to view details</p>
+        </div>
+        <div class="service-item clickable" data-service="rnaseq-analysis">
+            <h3>RNA-seq Analysis</h3>
+            <p>Click to view details</p>
+        </div>
+    </div>
+    
+    <div id="genomic-analysis" class="service-detail-view" style="display: none;">
+        <button class="back-btn" data-action="back-to-services">← Back</button>
+        <h2>Genomic Analysis Details</h2>
+        <p>This is the genomic analysis detail view.</p>
+    </div>
+    
+    <div id="rnaseq-analysis" class="service-detail-view" style="display: none;">
+        <button class="back-btn" data-action="back-to-services">← Back</button>
+        <h2>RNA-seq Analysis Details</h2>
+        <p>This is the RNA-seq analysis detail view.</p>
+    </div>
+
+    <script>
+        // Service Navigation - Clean Working Implementation
+        const setupServiceNavigation = () => {
+            console.log('Setting up service navigation...');
+            
+            // Single event listener for all navigation
+            document.addEventListener('click', function(event) {
+                console.log('Click detected on:', event.target);
+                
+                // Genomic Analysis click
+                const genomicElement = event.target.closest('[data-service="genomic-analysis"]');
+                if (genomicElement) {
+                    event.preventDefault();
+                    console.log('Genomic Analysis clicked');
+                    
+                    // Hide overview
+                    const overview = document.getElementById('services-overview');
+                    if (overview) overview.style.display = 'none';
+                    
+                    // Show genomic detail
+                    const genomicDetail = document.getElementById('genomic-analysis');
+                    if (genomicDetail) {
+                        genomicDetail.style.display = 'block';
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                    return;
+                }
+                
+                // RNA-seq Analysis click
+                const rnaseqElement = event.target.closest('[data-service="rnaseq-analysis"]');
+                if (rnaseqElement) {
+                    event.preventDefault();
+                    console.log('RNA-seq Analysis clicked');
+                    
+                    // Hide overview
+                    const overview = document.getElementById('services-overview');
+                    if (overview) overview.style.display = 'none';
+                    
+                    // Show RNA-seq detail
+                    const rnaseqDetail = document.getElementById('rnaseq-analysis');
+                    if (rnaseqDetail) {
+                        rnaseqDetail.style.display = 'block';
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                    return;
+                }
+                
+                // Back button click
+                const backButton = event.target.closest('[data-action="back-to-services"]');
+                if (backButton) {
+                    event.preventDefault();
+                    console.log('Back button clicked');
+                    
+                    // Hide all detail views
+                    document.querySelectorAll('.service-detail-view').forEach(view => {
+                        view.style.display = 'none';
+                    });
+                    
+                    // Show overview
+                    const overview = document.getElementById('services-overview');
+                    if (overview) {
+                        overview.style.display = 'block';
+                    }
+                    return;
+                }
+            });
+            
+            console.log('Service navigation setup complete');
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            setupServiceNavigation();
+            console.log('Test page ready!');
+        });
+    </script>
+</body>
+</html>
